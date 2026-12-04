@@ -4,10 +4,11 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 [id] {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 72px;
 }
 
 /* ── Scroll-triggered animations ── */
@@ -103,6 +104,11 @@ html {
 .animate-float {
   animation: float 4s ease-in-out infinite;
 }
+/* On phones the preview fills the screen: skip the endless float so the
+   mockup isn't clipped at the top edge and the GPU can rest. */
+@media (max-width: 639px) {
+  .animate-float { animation: none; }
+}
 
 /* ── Typing cursor blink ── */
 @keyframes blink {
@@ -133,6 +139,7 @@ html {
 
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

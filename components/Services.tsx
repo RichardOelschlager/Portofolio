@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAnimateIn } from '@/hooks/useAnimateIn'
 
 /* ─── Service data with example mockups ─── */
@@ -16,6 +16,30 @@ export default function Services() {
   const header = useAnimateIn()
   const grid = useAnimateIn(0.05)
   const [active, setActive] = useState<number | null>(null)
+  const cardRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const scrollTarget = useRef<number | null>(null)
+
+  function toggle(i: number) {
+    const next = active === i ? null : i
+    scrollTarget.current = next
+    setActive(next)
+  }
+
+  // On phones each preview opens inline below its card. Closing a preview
+  // above the tapped card shifts that card up off-screen, and a card tapped
+  // near the bottom opens its preview below the fold, so bring it into view.
+  useEffect(() => {
+    const i = scrollTarget.current
+    scrollTarget.current = null
+    if (i === null || !window.matchMedia('(max-width: 639px)').matches) return
+    const el = cardRefs.current[i]
+    if (!el) return
+    const top = el.getBoundingClientRect().top
+    if (top < 64 || top > window.innerHeight * 0.5) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    }
+  }, [active])
 
   const services: Service[] = [
     {
@@ -63,14 +87,14 @@ export default function Services() {
   ]
 
   return (
-    <section id="tjanster" className="py-20 px-5 bg-white overflow-hidden">
+    <section id="tjanster" className="py-14 sm:py-20 px-5 bg-white overflow-hidden">
       <div className="max-w-content mx-auto">
         {/* Header */}
         <div
           ref={header.ref}
-          className={`animate-fade-up ${header.visible ? 'visible' : ''} mb-14 text-center`}
+          className={`animate-fade-up ${header.visible ? 'visible' : ''} mb-10 sm:mb-14 text-center`}
         >
-          <h2 className="text-3xl font-bold text-ink mb-3">Vad jag erbjuder</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-ink mb-3">Vad jag erbjuder</h2>
           <p className="text-muted max-w-lg mx-auto">
             Allt ni behöver för att synas och växa online — för småföretag i hela Sverige.
             <br />
@@ -81,15 +105,18 @@ export default function Services() {
         </div>
 
         {/* Grid */}
-        <div ref={grid.ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div ref={grid.ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {services.map((s, i) => (
             <div key={s.title} className={`animate-fade-up delay-${i + 1} ${grid.visible ? 'visible' : ''}`}>
               <button
-                onClick={() => setActive(active === i ? null : i)}
-                className={`w-full text-left p-6 rounded-2xl border transition-all duration-300 group cursor-pointer ${
+                type="button"
+                ref={el => { cardRefs.current[i] = el }}
+                onClick={() => toggle(i)}
+                aria-expanded={active === i}
+                className={`w-full text-left p-5 sm:p-6 scroll-mt-20 rounded-2xl border transition-all duration-300 group cursor-pointer ${
                   active === i
                     ? 'border-brand-400 bg-brand-50 shadow-md shadow-brand-100 ring-2 ring-brand-200'
-                    : 'border-slate-100 bg-surface hover:border-brand-200 hover:shadow-sm hover:-translate-y-1'
+                    : 'border-slate-100 bg-surface hover:border-brand-200 hover:shadow-sm hover:-translate-y-1 active:bg-brand-50/60'
                 }`}
               >
                 <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 transition-colors duration-300 ${
@@ -118,12 +145,12 @@ export default function Services() {
               {/* Inline example — mobile only, shown directly below each card */}
               <div
                 className={`sm:hidden mt-3 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  active === i ? 'max-h-[800px] opacity-100' : 'max-h-0 opacity-0'
+                  active === i ? 'max-h-[1200px] opacity-100' : 'max-h-0 opacity-0'
                 }`}
               >
                 {active === i && (
-                  <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-2">
-                    <div className="bg-slate-100 rounded-t-2xl px-4 py-3 flex items-center gap-3">
+                  <div className="bg-white rounded-3xl border border-slate-200 shadow-lg p-1.5">
+                    <div className="bg-slate-100 rounded-t-2xl px-3 py-2.5 flex items-center gap-3">
                       <div className="flex gap-1.5">
                         <span className="w-3 h-3 rounded-full bg-red-400" />
                         <span className="w-3 h-3 rounded-full bg-yellow-400" />
@@ -183,7 +210,7 @@ export default function Services() {
 
 function BusinessSiteExample() {
   return (
-    <div className="p-6 sm:p-8 space-y-6">
+    <div className="p-4 sm:p-8 space-y-5 sm:space-y-6">
       {/* Nav */}
       <div className="flex items-center justify-between">
         <div className="font-bold text-brand-700">Blomsterkullen</div>
@@ -192,26 +219,26 @@ function BusinessSiteExample() {
         </div>
       </div>
       {/* Hero area */}
-      <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 sm:p-8">
+      <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-5 sm:p-8">
         <span className="text-xs font-semibold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">Blomsterhandel</span>
         <h3 className="text-xl sm:text-2xl font-bold text-ink mt-3 mb-2">Blommor för alla tillfällen</h3>
         <p className="text-sm text-muted max-w-md mb-4">Handgjorda buketter med kärlek sedan 2015. Beställ online eller besök oss i butiken.</p>
-        <div className="flex gap-3">
-          <div className="bg-emerald-500 text-white text-xs font-semibold px-4 py-2 rounded-lg">Beställ online</div>
-          <div className="border border-emerald-200 text-emerald-700 text-xs font-semibold px-4 py-2 rounded-lg">Hitta till oss</div>
+        <div className="flex flex-wrap gap-2 sm:gap-3">
+          <div className="bg-emerald-500 text-white text-xs font-semibold px-3 sm:px-4 py-2 rounded-lg whitespace-nowrap">Beställ online</div>
+          <div className="border border-emerald-200 text-emerald-700 text-xs font-semibold px-3 sm:px-4 py-2 rounded-lg whitespace-nowrap">Hitta till oss</div>
         </div>
       </div>
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4 text-center">
-        <div className="bg-surface rounded-xl p-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
+        <div className="bg-surface rounded-xl px-1.5 py-3 sm:p-3">
           <div className="text-lg font-bold text-ink">500+</div>
           <div className="text-xs text-muted">Nöjda kunder</div>
         </div>
-        <div className="bg-surface rounded-xl p-3">
+        <div className="bg-surface rounded-xl px-1.5 py-3 sm:p-3">
           <div className="text-lg font-bold text-ink">4.9</div>
           <div className="text-xs text-muted">Google-betyg</div>
         </div>
-        <div className="bg-surface rounded-xl p-3">
+        <div className="bg-surface rounded-xl px-1.5 py-3 sm:p-3">
           <div className="text-lg font-bold text-ink">8 år</div>
           <div className="text-xs text-muted">I branschen</div>
         </div>
@@ -228,7 +255,7 @@ function EcommerceExample() {
   ]
 
   return (
-    <div className="p-6 sm:p-8 space-y-5">
+    <div className="p-4 sm:p-8 space-y-5">
       {/* Nav */}
       <div className="flex items-center justify-between">
         <div className="font-bold text-amber-700">Hantverksboden</div>
@@ -243,7 +270,7 @@ function EcommerceExample() {
         </div>
       </div>
       {/* Product grid */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {products.map(p => (
           <div key={p.name} className="group">
             <div className="bg-amber-50 rounded-xl aspect-square flex items-center justify-center relative overflow-hidden">
@@ -277,7 +304,7 @@ function BookingExample() {
   const times = ['09:00', '10:30', '11:00', '13:00', '14:30', '16:00']
 
   return (
-    <div className="p-6 sm:p-8 space-y-5">
+    <div className="p-4 sm:p-8 space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="font-bold text-purple-700">Karisma Salong</div>
@@ -286,7 +313,7 @@ function BookingExample() {
         </span>
       </div>
       {/* Calendar */}
-      <div className="bg-purple-50 rounded-2xl p-4">
+      <div className="bg-purple-50 rounded-2xl p-3 sm:p-4">
         <div className="flex items-center justify-between mb-3">
           <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -340,7 +367,7 @@ function BookingExample() {
 
 function QuoteFormExample() {
   return (
-    <div className="p-6 sm:p-8 space-y-5">
+    <div className="p-4 sm:p-8 space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="font-bold text-orange-700">NB Hantverksservice</div>
@@ -349,7 +376,7 @@ function QuoteFormExample() {
         </span>
       </div>
       {/* Form mockup */}
-      <div className="bg-orange-50 rounded-2xl p-5 space-y-3">
+      <div className="bg-orange-50 rounded-2xl p-4 sm:p-5 space-y-3">
         <div>
           <label className="text-[10px] font-medium text-orange-800 block mb-1">Typ av projekt</label>
           <div className="bg-white rounded-lg border border-orange-200 px-3 py-2 text-xs text-ink flex items-center justify-between">
@@ -406,7 +433,7 @@ function RestaurantExample() {
   ]
 
   return (
-    <div className="p-6 sm:p-8 space-y-5">
+    <div className="p-4 sm:p-8 space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="font-bold text-rose-700">Izakaya Moshi</div>
@@ -451,7 +478,7 @@ function SupportExample() {
   ]
 
   return (
-    <div className="p-6 sm:p-8 space-y-5">
+    <div className="p-4 sm:p-8 space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="font-bold text-teal-700">Underhållsdashboard</div>
