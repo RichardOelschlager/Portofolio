@@ -38,26 +38,26 @@ export default function Contact() {
   }
 
   return (
-    <section id="kontakt" className="py-20 px-5 bg-surface overflow-hidden">
+    <section id="kontakt" className="py-14 sm:py-20 px-5 bg-surface overflow-hidden">
       <div ref={section.ref} className="max-w-content mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           <div className={`animate-fade-left ${section.visible ? 'visible' : ''}`}>
             <span className="text-xs font-semibold uppercase tracking-widest text-brand-600">
               Kontakt
             </span>
-            <h2 className="text-3xl font-bold text-ink mt-2 mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink mt-2 mb-4">
               Redo att komma igång?
             </h2>
-            <p className="text-muted leading-relaxed mb-8">
+            <p className="text-muted leading-relaxed mb-6 sm:mb-8">
               Fyll i formuläret så hör jag av mig inom 24 timmar.
               Första mötet är alltid gratis — vi tittar på vad ni behöver
               och jag berättar vad det skulle kosta.
             </p>
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2 sm:gap-4">
               <a
                 href="tel:0764240116"
-                className="flex items-center gap-3 text-ink hover:text-brand-600 transition-colors group"
+                className="flex items-center gap-3 py-1 text-ink hover:text-brand-600 active:text-brand-600 transition-colors group"
               >
                 <div className="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center shrink-0 group-hover:bg-brand-200 transition-colors">
                   <svg className="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -72,7 +72,7 @@ export default function Contact() {
 
               <a
                 href="mailto:richard.wo77@gmail.com"
-                className="flex items-center gap-3 text-ink hover:text-brand-600 transition-colors group"
+                className="flex items-center gap-3 py-1 text-ink hover:text-brand-600 active:text-brand-600 transition-colors group"
               >
                 <div className="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center shrink-0 group-hover:bg-brand-200 transition-colors">
                   <svg className="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -81,11 +81,11 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-xs text-muted mb-0.5">E-post</p>
-                  <p className="font-semibold">richard.wo77@gmail.com</p>
+                  <p className="font-semibold break-all">richard.wo77@gmail.com</p>
                 </div>
               </a>
 
-              <div className="flex items-center gap-3 text-ink">
+              <div className="flex items-center gap-3 py-1 text-ink">
                 <div className="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center shrink-0">
                   <svg className="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -100,7 +100,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className={`animate-fade-right delay-2 ${section.visible ? 'visible' : ''} bg-white rounded-2xl border border-slate-100 p-8 shadow-sm hover:shadow-md transition-shadow duration-300`}>
+          <div className={`animate-fade-right delay-2 ${section.visible ? 'visible' : ''} bg-white rounded-2xl border border-slate-100 p-5 sm:p-8 shadow-sm hover:shadow-md transition-shadow duration-300`}>
             {status === 'success' ? (
               <div className="text-center py-8">
                 <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -112,8 +112,8 @@ export default function Contact() {
                 <p className="text-muted text-sm">Jag återkommer inom 24 timmar.</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                <div className="grid sm:grid-cols-2 gap-5">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-5">
+                <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label className="block text-sm font-medium text-ink mb-1.5" htmlFor="name">
                       Namn *
@@ -123,8 +123,10 @@ export default function Contact() {
                       name="name"
                       type="text"
                       required
+                      autoComplete="name"
+                      enterKeyHint="next"
                       placeholder="Ert namn"
-                      className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition"
+                      className="w-full px-4 py-3 sm:py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition"
                     />
                   </div>
                   <div>
@@ -135,8 +137,10 @@ export default function Contact() {
                       id="company"
                       name="company"
                       type="text"
+                      autoComplete="organization"
+                      enterKeyHint="next"
                       placeholder="Företagsnamn"
-                      className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition"
+                      className="w-full px-4 py-3 sm:py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition"
                     />
                   </div>
                 </div>
@@ -150,8 +154,13 @@ export default function Contact() {
                     name="email"
                     type="email"
                     required
+                    autoComplete="email"
+                    inputMode="email"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="next"
                     placeholder="er@epost.se"
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition"
+                    className="w-full px-4 py-3 sm:py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition"
                   />
                 </div>
 
@@ -162,7 +171,7 @@ export default function Contact() {
                   <select
                     id="service"
                     name="service"
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition bg-white"
+                    className="w-full px-4 py-3 sm:py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition bg-white"
                   >
                     <option value="">Välj tjänst...</option>
                     <option value="Företagshemsida">Företagshemsida</option>
@@ -183,7 +192,7 @@ export default function Contact() {
                     required
                     rows={4}
                     placeholder="Beskriv ert företag och vad ni letar efter..."
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition resize-none"
+                    className="w-full px-4 py-3 sm:py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition resize-none"
                   />
                 </div>
 
@@ -196,7 +205,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="w-full py-3.5 rounded-xl bg-brand-500 text-white font-semibold hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-200 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed shadow-md shadow-brand-200"
+                  className="w-full py-3.5 rounded-xl bg-brand-500 text-white font-semibold hover:bg-brand-600 active:bg-brand-600 hover:shadow-lg hover:shadow-brand-200 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed shadow-md shadow-brand-200"
                 >
                   {status === 'loading' ? 'Skickar...' : 'Skicka meddelande'}
                 </button>
