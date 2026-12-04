@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 
 const links = [
-  { label: 'Tjänster', href: '#tjanster' },
+  { label: 'Erfarenhet', href: '#erfarenhet' },
   { label: 'Om mig',  href: '#om-mig'   },
   { label: 'Kontakt', href: '#kontakt'  },
 ]
@@ -72,7 +72,7 @@ export default function Navbar() {
               href="#kontakt"
               className="text-sm font-semibold bg-brand-500 text-white px-4 py-2 rounded-lg hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-200 hover:-translate-y-0.5 transition-all duration-200"
             >
-              Gratis konsultation
+              Kontakta mig
             </a>
           </nav>
 
@@ -117,7 +117,7 @@ export default function Navbar() {
               className="mt-2 mb-1 text-center font-semibold bg-brand-500 text-white px-4 py-3 rounded-lg hover:bg-brand-600 active:bg-brand-600 transition-colors"
               style={{ transitionDelay: open ? `${links.length * 50}ms` : '0ms' }}
             >
-              Gratis konsultation
+              Kontakta mig
             </a>
           </div>
         </nav>
