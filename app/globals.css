@@ -96,20 +96,6 @@ html {
 }
 .nav-entrance { animation: nav-slide-down 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
 
-/* ── Phone mockup float ── */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
-}
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-/* On phones the preview fills the screen: skip the endless float so the
-   mockup isn't clipped at the top edge and the GPU can rest. */
-@media (max-width: 639px) {
-  .animate-float { animation: none; }
-}
-
 /* ── Typing cursor blink ── */
 @keyframes blink {
   0%, 100% { opacity: 1; }

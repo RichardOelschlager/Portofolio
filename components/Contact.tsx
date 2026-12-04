@@ -46,12 +46,12 @@ export default function Contact() {
               Kontakt
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-ink mt-2 mb-4">
-              Redo att komma igång?
+              Hör av dig
             </h2>
             <p className="text-muted leading-relaxed mb-6 sm:mb-8">
-              Fyll i formuläret så hör jag av mig inom 24 timmar.
-              Första mötet är alltid gratis — vi tittar på vad ni behöver
-              och jag berättar vad det skulle kosta.
+              Har du en tjänst, ett projekt eller bara en fråga? Skicka ett
+              meddelande via formuläret eller ring mig direkt, så hör jag av
+              mig inom 24 timmar.
             </p>
 
             <div className="flex flex-col gap-2 sm:gap-4">
@@ -125,13 +125,13 @@ export default function Contact() {
                       required
                       autoComplete="name"
                       enterKeyHint="next"
-                      placeholder="Ert namn"
+                      placeholder="Ditt namn"
                       className="w-full px-4 py-3 sm:py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition"
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-ink mb-1.5" htmlFor="company">
-                      Företag
+                      Företag / organisation
                     </label>
                     <input
                       id="company"
@@ -159,39 +159,21 @@ export default function Contact() {
                     autoCapitalize="none"
                     spellCheck={false}
                     enterKeyHint="next"
-                    placeholder="er@epost.se"
+                    placeholder="du@exempel.se"
                     className="w-full px-4 py-3 sm:py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-ink mb-1.5" htmlFor="service">
-                    Vad är ni intresserade av?
-                  </label>
-                  <select
-                    id="service"
-                    name="service"
-                    className="w-full px-4 py-3 sm:py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition bg-white"
-                  >
-                    <option value="">Välj tjänst...</option>
-                    <option value="Företagshemsida">Företagshemsida</option>
-                    <option value="Webbutik">Webbutik / E-handel</option>
-                    <option value="Bokningssystem">Bokningssystem</option>
-                    <option value="Offertformulär">Offertformulär</option>
-                    <option value="Övrigt">Övrigt / Vet ej</option>
-                  </select>
-                </div>
-
-                <div>
                   <label className="block text-sm font-medium text-ink mb-1.5" htmlFor="message">
-                    Berätta lite mer *
+                    Meddelande *
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     required
                     rows={4}
-                    placeholder="Beskriv ert företag och vad ni letar efter..."
+                    placeholder="Vad vill du prata om?"
                     className="w-full px-4 py-3 sm:py-2.5 rounded-lg border border-slate-200 text-base sm:text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition resize-none"
                   />
                 </div>
@@ -211,7 +193,7 @@ export default function Contact() {
                 </button>
 
                 <p className="text-xs text-muted text-center">
-                  Jag svarar inom 24 timmar. Inget spam, lovar.
+                  Jag svarar inom 24 timmar.
                 </p>
               </form>
             )}

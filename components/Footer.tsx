@@ -14,7 +14,7 @@ export default function Footer() {
       >
         <div>
           <p className="font-semibold text-white">Richard Oelschlager</p>
-          <p className="text-slate-400 mt-0.5">Webbutvecklare · Baserad i Växjö · Jobbar i hela Sverige</p>
+          <p className="text-slate-400 mt-0.5">Mjukvaruutvecklare · Växjö</p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-x-6 text-slate-400">

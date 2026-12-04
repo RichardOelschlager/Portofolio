@@ -12,14 +12,14 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Richard Oelschlager — Webbutvecklare i Växjö',
+  title: 'Richard Oelschlager — Mjukvaruutvecklare i Växjö',
   description:
-    'Professionella hemsidor, webbutiker och bokningssystem för småföretag i Växjö. Snabbt, modernt, mobilanpassat.',
-  keywords: 'webbutvecklare Växjö, hemsida småföretag, webbshop Växjö, bokningssystem',
+    'Mjukvaruutvecklare i Växjö med erfarenhet från Sigma Technology, frilansuppdrag, ESN Växjö och teknisk support för Electronic Arts.',
+  keywords: 'Richard Oelschlager, mjukvaruutvecklare Växjö, utvecklare, JavaScript, portfolio',
   authors: [{ name: 'Richard Oelschlager' }],
   openGraph: {
-    title: 'Richard Oelschlager — Webbutvecklare i Växjö',
-    description: 'Moderna hemsidor för lokala företag i Växjö.',
+    title: 'Richard Oelschlager — Mjukvaruutvecklare i Växjö',
+    description: 'Från teknisk support till utvecklare: erfarenhet, projekt och kontakt.',
     siteName: 'Richard Oelschlager',
     locale: 'sv_SE',
     type: 'website',

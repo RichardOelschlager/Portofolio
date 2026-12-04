@@ -19,35 +19,38 @@ export default function About() {
             <span
               className={`animate-fade-right delay-1 ${section.visible ? 'visible' : ''} text-xs font-semibold uppercase tracking-widest text-brand-600 inline-block`}
             >
-              About me
+              Om mig
             </span>
             <h2
               className={`animate-fade-right delay-2 ${section.visible ? 'visible' : ''} text-2xl sm:text-3xl font-bold text-ink mt-2 mb-4`}
             >
-              Hi, I&apos;m Richard.
+              Hej, jag heter Richard.
             </h2>
             <p
               className={`animate-fade-right delay-3 ${section.visible ? 'visible' : ''} text-muted leading-relaxed mb-4`}
             >
-              I&apos;m a freelance web developer based in Sweden. I work
-              directly with small business owners — no account managers, no
-              middle layers — just you and me building something that actually
-              works for your business.
+              Jag har alltid fascinerats av datorer och hur de fungerar på insidan,
+              och det intresset har format hela min yrkesbana. Innan jag började
+              studera på universitetet arbetade jag med teknisk support, bland annat
+              som kundtjänstrådgivare för Electronic Arts, där jag hjälpte
+              tysktalande kunder med alla deras produkter.
             </p>
             <p
               className={`animate-fade-right delay-4 ${section.visible ? 'visible' : ''} text-muted leading-relaxed mb-4`}
             >
-              I&apos;ve built web applications used by thousands of people and now
-              I apply that same craft at scale: helping restaurants,
-              salons, barbershops, and contractors across Sweden get online properly.
+              Engagemanget i ESN Växjö har varit en hörnsten i min utveckling. Där
+              byggde jag en Discord-server för styrelsen, skapade en egen del för
+              medlemmarna och satte upp Ghost CMS för föreningens webbplats. Jag
+              organiserade också evenemang och resor, var med och tog fram
+              föreningens stadgar och hade roller som gruppledare och Local
+              Community Coordinator.
             </p>
             <p
               className={`animate-fade-right delay-5 ${section.visible ? 'visible' : ''} text-muted leading-relaxed mb-8`}
             >
-              I understand that most small business owners don&apos;t want to think
-              about websites — they want to focus on their work. That&apos;s why I
-              handle everything from design to deployment and am always just a
-              phone call away after launch.
+              Jag är strukturerad och pålitlig, kommunicerar tydligt och tycker om
+              att lösa problem. Jag letar hela tiden efter nya sätt att växa och
+              lära mig, och efter utmaningar där jag kan göra skillnad.
             </p>
 
             <div
@@ -69,7 +72,7 @@ export default function About() {
               </a>
               <span className="flex items-center gap-2 min-h-11 text-sm text-muted">
                 <LocationIcon />
-                Baserad i Växjö · Jobbar i hela Sverige
+                Baserad i Växjö
               </span>
             </div>
           </div>
